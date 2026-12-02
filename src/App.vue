@@ -34,7 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, provide, computed, watchEffect, toRef, ref } from 'vue'
+import { onMounted, onUnmounted, provide, watchEffect, ref } from 'vue'
+import { inject } from '@vercel/analytics'
 import { useGameStore } from './stores/gameStore'
 import Character from './components/Character.vue'
 import Coffee from './components/Coffee.vue'
@@ -95,6 +96,9 @@ provide('isPortalActive', isPortalActive)
 let gameLoopInterval: number
 
 onMounted(() => {
+  // Initialize Vercel Analytics
+  inject()
+  
   // Start game loop
   gameLoopInterval = window.setInterval(gameLoop, 1000 / 60) // 60 FPS
 })
