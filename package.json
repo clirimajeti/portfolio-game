@@ -14,8 +14,10 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "pinia": "3.0.3",
-    "vue": "3.5.44"
+    "vue": "3.5.44",
+    "vue-router": "5.6.1"
   },
   "devDependencies": {
     "@tsconfig/node22": "22.0.2",

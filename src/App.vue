@@ -1,4 +1,5 @@
 <template>
+  <Analytics />
   <div class="game-container">
     <!-- Character -->
     <Character 
@@ -35,6 +36,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, provide, computed, watchEffect, toRef, ref } from 'vue'
+import { Analytics } from '@vercel/analytics/vue'
 import { useGameStore } from './stores/gameStore'
 import Character from './components/Character.vue'
 import Coffee from './components/Coffee.vue'
