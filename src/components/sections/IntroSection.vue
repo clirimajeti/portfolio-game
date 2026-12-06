@@ -20,7 +20,7 @@
 import { inject, ref, onMounted } from 'vue'
 import { PORTFOLIO_DATA } from '../../constants'
 
-const emit = defineEmits<{
+defineEmits<{
   next: []
 }>()
 

@@ -55,9 +55,10 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
+import type { ContactFormData } from '../types'
 
 const emit = defineEmits<{
-  submit: [formData: any]
+  submit: [formData: ContactFormData]
 }>()
 
 const isSubmitting = ref(false)

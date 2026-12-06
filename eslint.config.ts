@@ -21,8 +21,35 @@ export default defineConfigWithVueTs(
   vueTsConfigs.recommended,
   
   {
+    name: 'app/conventions',
+    files: ['src/**/*.{ts,vue}'],
+    rules: {
+      // Debug output stays out of production code (notes/decisions/2026-11-01-security-hardening.md)
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+      'no-debugger': 'error',
+      // The CSP in vercel.json blocks inline styles and scripts
+      'vue/no-static-inline-styles': 'error',
+      'vue/no-v-html': 'error',
+      'vue/no-template-target-blank': ['error', { allowReferrer: true }],
+      'no-eval': 'error',
+      'no-implied-eval': 'error',
+      'no-new-func': 'error',
+      'no-script-url': 'error',
+      eqeqeq: 'error',
+      'max-params': ['error', 3],
+      'max-depth': ['error', 4],
+      'no-else-return': 'error',
+    },
+  },
+
+  {
     ...pluginVitest.configs.recommended,
     files: ['src/**/__tests__/*'],
+    rules: {
+      ...pluginVitest.configs.recommended.rules,
+      'vitest/no-focused-tests': 'error',
+      'vitest/no-disabled-tests': 'error',
+    },
   },
   skipFormatting,
 )

@@ -1,27 +1,27 @@
 <template>
   <div class="game-container">
     <!-- Character -->
-    <Character 
-      :position="characterPosition" 
+    <Character
+      :position="characterPosition"
       :current-leg="currentLeg"
       :facing-direction="facingDirection"
       :is-throwing-coffee="isThrowingCoffee"
     />
-    
+
     <!-- Coffee projectiles -->
     <Coffee />
-    
+
     <!-- Bug enemies -->
     <Bug />
-    
+
     <!-- Coffee splash effects -->
     <CoffeeSplash />
-    
-    
-    
+
+
+
     <!-- Game UI -->
     <GameUI :level="currentLevel" :score="score" @go-to-level="(level) => goToSection(level - 1)" />
-    
+
     <!-- Portfolio sections -->
     <div class="scroll-container" :style="{ transform: `translateX(-${currentSection * 100}vw)` }">
       <IntroSection @next="nextSection" />
@@ -30,11 +30,12 @@
       <ProjectsSection @next="nextSection" />
       <ContactSection />
     </div>
+    <Analytics />
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, provide, computed, watchEffect, toRef, ref } from 'vue'
+import { onMounted, onUnmounted, provide, watchEffect, ref } from 'vue'
 import { useGameStore } from './stores/gameStore'
 import Character from './components/Character.vue'
 import Coffee from './components/Coffee.vue'
@@ -49,7 +50,7 @@ import ContactSection from './components/sections/ContactSection.vue'
 import { useKeyboardControls } from './composables/useKeyboardControls'
 import { useGameNavigation } from './composables/useGameNavigation'
 import { useGameMechanics } from './composables/useGameMechanics'
-
+import { Analytics } from "@vercel/analytics/next"
 const { currentSection, currentLevel, nextSection, goToSection } = useGameNavigation()
 
 // Use Pinia store for state management

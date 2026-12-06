@@ -1,5 +1,5 @@
 import { computed, watch, type Ref } from 'vue'
-import type { Position, CoffeeProjectile } from '../types'
+import type { Position, BugEnemy } from '../types'
 import { GAME_CONFIG } from '../constants'
 import { useGameStore } from '../stores/gameStore'
 import { useScoringSystem } from './useScoringSystem'
@@ -170,7 +170,7 @@ export function useGameMechanics(currentLevel?: Ref<number>) {
   }
 
   // Improved collision detection with larger collision boxes and better positioning
-  const checkImprovedCollision = (coffeeUpdate: any, bugs: any[]): boolean => {
+  const checkImprovedCollision = (coffeeUpdate: { newPosition: Position }, bugs: BugEnemy[]): boolean => {
     if (!bugs || !Array.isArray(bugs)) {
       return false
     }
@@ -232,15 +232,6 @@ export function useGameMechanics(currentLevel?: Ref<number>) {
     }
 
     return false // No collision detected
-  }
-
-  // Keep the old function for backwards compatibility but mark as deprecated
-  const checkCoffeeCollisionAtPosition = (coffee: CoffeeProjectile, position: Position): boolean => {
-    // This function is now deprecated - use checkImprovedCollision instead
-    return checkImprovedCollision(
-      { newPosition: position, id: coffee.id },
-      bugEnemies.value || []
-    )
   }
 
   const checkCollisions = () => {
@@ -309,7 +300,7 @@ export function useGameMechanics(currentLevel?: Ref<number>) {
   }
 
   // Auto-spawn bugs periodically, but only up to the max for this level (don't replace killed bugs)
-  const bugSpawnInterval = setInterval(() => {
+  setInterval(() => {
     if (!totalBugsSpawned.value || !bugEnemies.value) return
 
     const maxBugs = getMaxBugsForLevel(currentLevel?.value || 1)
