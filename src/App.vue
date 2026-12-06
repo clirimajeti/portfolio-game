@@ -30,7 +30,6 @@
       <ProjectsSection @next="nextSection" />
       <ContactSection />
     </div>
-    <Analytics />
   </div>
 </template>
 
@@ -50,7 +49,6 @@ import ContactSection from './components/sections/ContactSection.vue'
 import { useKeyboardControls } from './composables/useKeyboardControls'
 import { useGameNavigation } from './composables/useGameNavigation'
 import { useGameMechanics } from './composables/useGameMechanics'
-import { Analytics } from '@vercel/analytics/vue'
 const { currentSection, currentLevel, nextSection, goToSection } = useGameNavigation()
 
 // Use Pinia store for state management
